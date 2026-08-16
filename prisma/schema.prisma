@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Message {
+  id        String   @id @default(uuid()) @db.Uuid
+  name      String
+  email     String
+  company   String   @default("")
+  subject   String
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@index([createdAt])
+  @@index([email])
+  @@map("messages")
+}
+
+model Subscriber {
+  id             String    @id @default(uuid()) @db.Uuid
+  email          String    @unique
+  status         String    @default("active")
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  unsubscribedAt DateTime? @map("unsubscribed_at") @db.Timestamptz(6)
+
+  @@index([status])
+  @@map("subscribers")
+}
+
+model Newsletter {
+  id             String    @id @default(uuid()) @db.Uuid
+  subject        String
+  previewText    String    @default("") @map("preview_text")
+  content        String    @default("")
+  status         String    @default("draft")
+  scheduledAt    DateTime? @map("scheduled_at") @db.Timestamptz(6)
+  sentAt         DateTime? @map("sent_at") @db.Timestamptz(6)
+  recipientCount Int       @default(0) @map("recipient_count")
+  deliveredCount Int       @default(0) @map("delivered_count")
+  failedCount    Int       @default(0) @map("failed_count")
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  deliveries     NewsletterDelivery[]
+
+  @@index([status])
+  @@index([scheduledAt])
+  @@map("newsletters")
+}
+
+model NewsletterDelivery {
+  id           String     @id @default(uuid()) @db.Uuid
+  newsletterId String     @map("newsletter_id") @db.Uuid
+  newsletter   Newsletter @relation(fields: [newsletterId], references: [id], onDelete: Cascade)
+  email        String
+  status       String
+  error        String?
+  sentAt       DateTime   @default(now()) @map("sent_at") @db.Timestamptz(6)
+
+  @@index([newsletterId])
+  @@index([email])
+  @@map("newsletter_deliveries")
+}
