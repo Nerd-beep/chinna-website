@@ -18,21 +18,38 @@ import type {
 
 const FILE = path.join(process.cwd(), "data", "cms.json");
 
+let memoryStore: CmsStore | null = null;
+
+async function persist(store: CmsStore) {
+  try {
+    await fs.mkdir(path.dirname(FILE), { recursive: true });
+    await fs.writeFile(FILE, JSON.stringify(store, null, 2));
+  } catch {
+    // Serverless hosts like Vercel cannot write the project directory.
+  }
+}
+
 async function readStore(): Promise<CmsStore> {
+  if (memoryStore) return memoryStore;
   try {
     const raw = await fs.readFile(FILE, "utf8");
     const parsed = JSON.parse(raw) as CmsStore;
-    return { ...seedStore, ...parsed, settings: { ...seedStore.settings, ...parsed.settings } };
+    memoryStore = {
+      ...seedStore,
+      ...parsed,
+      settings: { ...seedStore.settings, ...parsed.settings },
+    };
+    return memoryStore;
   } catch {
-    await fs.mkdir(path.dirname(FILE), { recursive: true });
-    await fs.writeFile(FILE, JSON.stringify(seedStore, null, 2));
-    return structuredClone(seedStore);
+    memoryStore = structuredClone(seedStore);
+    await persist(memoryStore);
+    return memoryStore;
   }
 }
 
 async function writeStore(store: CmsStore) {
-  await fs.mkdir(path.dirname(FILE), { recursive: true });
-  await fs.writeFile(FILE, JSON.stringify(store, null, 2));
+  memoryStore = store;
+  await persist(store);
 }
 
 function log(store: CmsStore, label: string) {
