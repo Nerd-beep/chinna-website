@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+import { prisma, withPrisma } from "@/lib/prisma";
 import type { ContactMessage } from "@/lib/types";
 
 function toContactMessage(row: {
@@ -43,10 +43,12 @@ export async function createVisitorMessage(input: {
 }
 
 export async function listVisitorMessages() {
-  const rows = await prisma.message.findMany({
-    orderBy: { createdAt: "desc" },
-  });
-  return rows.map(toContactMessage);
+  return withPrisma(async (db) => {
+    const rows = await db.message.findMany({
+      orderBy: { createdAt: "desc" },
+    });
+    return rows.map(toContactMessage);
+  }, []);
 }
 
 export async function markVisitorMessageRead(id: string) {
@@ -57,5 +59,5 @@ export async function markVisitorMessageRead(id: string) {
 }
 
 export async function countVisitorMessages() {
-  return prisma.message.count();
+  return withPrisma((db) => db.message.count(), 0);
 }

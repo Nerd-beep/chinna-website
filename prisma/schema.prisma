@@ -12,14 +12,14 @@ model Message {
   name      String
   email     String
   company   String   @default("")
-  subject   String
+  subject   String   @default("")
   message   String
   read      Boolean  @default(false)
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
   @@index([createdAt])
   @@index([email])
-  @@map("messages")
+  @@map("contact_messages")
 }
 
 model Subscriber {
@@ -34,18 +34,18 @@ model Subscriber {
 }
 
 model Newsletter {
-  id             String    @id @default(uuid()) @db.Uuid
+  id             String               @id @default(uuid())
   subject        String
-  previewText    String    @default("") @map("preview_text")
-  content        String    @default("")
-  status         String    @default("draft")
-  scheduledAt    DateTime? @map("scheduled_at") @db.Timestamptz(6)
-  sentAt         DateTime? @map("sent_at") @db.Timestamptz(6)
-  recipientCount Int       @default(0) @map("recipient_count")
-  deliveredCount Int       @default(0) @map("delivered_count")
-  failedCount    Int       @default(0) @map("failed_count")
-  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+  previewText    String               @default("") @map("preview_text")
+  content        String               @default("")
+  status         String               @default("draft")
+  scheduledAt    DateTime?            @map("scheduled_at") @db.Timestamptz(6)
+  sentAt         DateTime?            @map("sent_at") @db.Timestamptz(6)
+  recipientCount Int                  @default(0) @map("recipient_count")
+  deliveredCount Int                  @default(0) @map("delivered_count")
+  failedCount    Int                  @default(0) @map("failed_count")
+  createdAt      DateTime             @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime             @updatedAt @map("updated_at") @db.Timestamptz(6)
   deliveries     NewsletterDelivery[]
 
   @@index([status])
@@ -55,7 +55,7 @@ model Newsletter {
 
 model NewsletterDelivery {
   id           String     @id @default(uuid()) @db.Uuid
-  newsletterId String     @map("newsletter_id") @db.Uuid
+  newsletterId String     @map("newsletter_id")
   newsletter   Newsletter @relation(fields: [newsletterId], references: [id], onDelete: Cascade)
   email        String
   status       String

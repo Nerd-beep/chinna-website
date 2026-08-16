@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+import { prisma, withPrisma } from "@/lib/prisma";
 import type { Subscriber } from "@/lib/types";
 
 function mapSubscriber(row: {
@@ -28,18 +28,22 @@ export async function addSubscriber(email: string): Promise<Subscriber> {
 }
 
 export async function listSubscribers(): Promise<Subscriber[]> {
-  const rows = await prisma.subscriber.findMany({
-    orderBy: { createdAt: "desc" },
-  });
-  return rows.map(mapSubscriber);
+  return withPrisma(async (db) => {
+    const rows = await db.subscriber.findMany({
+      orderBy: { createdAt: "desc" },
+    });
+    return rows.map(mapSubscriber);
+  }, []);
 }
 
 export async function listActiveSubscriberEmails(): Promise<string[]> {
-  const rows = await prisma.subscriber.findMany({
-    where: { status: "active" },
-    select: { email: true },
-  });
-  return rows.map((r) => r.email);
+  return withPrisma(async (db) => {
+    const rows = await db.subscriber.findMany({
+      where: { status: "active" },
+      select: { email: true },
+    });
+    return rows.map((r) => r.email);
+  }, []);
 }
 
 export async function unsubscribeEmail(email: string) {
@@ -51,5 +55,5 @@ export async function unsubscribeEmail(email: string) {
 }
 
 export async function countActiveSubscribers() {
-  return prisma.subscriber.count({ where: { status: "active" } });
+  return withPrisma((db) => db.subscriber.count({ where: { status: "active" } }), 0);
 }

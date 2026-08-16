@@ -1,4 +1,4 @@
-import { prisma } from "@/lib/prisma";
+import { prisma, withPrisma } from "@/lib/prisma";
 import type { Newsletter, NewsletterStatus } from "@/lib/types";
 
 type NewsletterRow = {
@@ -35,22 +35,24 @@ export function toNewsletter(row: NewsletterRow): Newsletter {
 }
 
 export async function listNewsletters() {
-  const rows = await prisma.newsletter.findMany({
-    orderBy: { createdAt: "desc" },
-    include: {
-      deliveries: {
-        orderBy: { sentAt: "desc" },
-        take: 1,
-        select: { error: true, status: true },
+  return withPrisma(async (db) => {
+    const rows = await db.newsletter.findMany({
+      orderBy: { createdAt: "desc" },
+      include: {
+        deliveries: {
+          orderBy: { sentAt: "desc" },
+          take: 1,
+          select: { error: true, status: true },
+        },
       },
-    },
-  });
-  return rows.map((row) => {
-    const item = toNewsletter(row);
-    const latest = row.deliveries[0];
-    item.lastError = latest?.status === "failed" ? latest.error : null;
-    return item;
-  });
+    });
+    return rows.map((row) => {
+      const item = toNewsletter(row);
+      const latest = row.deliveries[0];
+      item.lastError = latest?.status === "failed" ? latest.error : null;
+      return item;
+    });
+  }, []);
 }
 
 export async function getNewsletter(id: string) {
@@ -103,16 +105,18 @@ export async function markNewsletterSent(
 }
 
 export async function listDueScheduledNewsletters() {
-  const rows = await prisma.newsletter.findMany({
-    where: {
-      status: "scheduled",
-      scheduledAt: { lte: new Date() },
-    },
-    orderBy: { scheduledAt: "asc" },
-  });
-  return rows.map(toNewsletter);
+  return withPrisma(async (db) => {
+    const rows = await db.newsletter.findMany({
+      where: {
+        status: "scheduled",
+        scheduledAt: { lte: new Date() },
+      },
+      orderBy: { scheduledAt: "asc" },
+    });
+    return rows.map(toNewsletter);
+  }, []);
 }
 
 export async function countNewsletters() {
-  return prisma.newsletter.count();
+  return withPrisma((db) => db.newsletter.count(), 0);
 }
