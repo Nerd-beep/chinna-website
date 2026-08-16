@@ -131,6 +131,14 @@ alter table public.speaking_events enable row level security;
 alter table public.site_settings enable row level security;
 alter table public.media enable row level security;
 
+drop policy if exists "public read published thoughts" on public.thoughts;
+drop policy if exists "public read ventures" on public.ventures;
+drop policy if exists "public read timeline" on public.timeline_events;
+drop policy if exists "public read categories" on public.categories;
+drop policy if exists "public read speaking" on public.speaking_events;
+drop policy if exists "public read settings" on public.site_settings;
+drop policy if exists "public read media" on public.media;
+
 create policy "public read published thoughts" on public.thoughts
   for select using (status = 'published');
 create policy "public read ventures" on public.ventures for select using (true);
@@ -139,5 +147,11 @@ create policy "public read categories" on public.categories for select using (tr
 create policy "public read speaking" on public.speaking_events for select using (true);
 create policy "public read settings" on public.site_settings for select using (true);
 create policy "public read media" on public.media for select using (true);
+
+insert into public.site_settings (id, data)
+values (1, '{}'::jsonb)
+on conflict (id) do nothing;
+
+notify pgrst, 'reload schema';
 
 -- Writes go through the service role key from Next.js server routes.

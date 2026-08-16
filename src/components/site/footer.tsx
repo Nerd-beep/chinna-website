@@ -5,7 +5,7 @@ import type { SiteSettings } from "@/lib/types";
 export function Footer({ settings }: { settings: SiteSettings }) {
   const social = [
     settings.linkedinUrl ? { label: "LinkedIn", url: settings.linkedinUrl } : null,
-    ...settings.socialLinks,
+    ...(settings.socialLinks ?? []),
   ].filter(Boolean) as { label: string; url: string }[];
 
   return (

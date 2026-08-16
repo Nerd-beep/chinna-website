@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { isSupabaseConfigured } from "@/lib/env";
-import { createSupabaseServer } from "@/lib/supabase/server";
+import { createSupabaseRouteClient } from "@/lib/supabase/server";
 import { createLocalSession, verifyLocalCredentials } from "@/lib/session";
 import { rateLimit } from "@/lib/rate-limit";
 
@@ -20,16 +20,18 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Invalid credentials." }, { status: 400 });
   }
 
-  if (isSupabaseConfigured()) {
-    const supabase = await createSupabaseServer();
-    const { error } = await supabase.auth.signInWithPassword(parsed.data);
-    if (error) return NextResponse.json({ error: "Invalid credentials." }, { status: 401 });
+  if (verifyLocalCredentials(parsed.data.email, parsed.data.password)) {
+    await createLocalSession(parsed.data.email);
     return NextResponse.json({ ok: true });
   }
 
-  if (!verifyLocalCredentials(parsed.data.email, parsed.data.password)) {
-    return NextResponse.json({ error: "Invalid credentials." }, { status: 401 });
+  if (isSupabaseConfigured()) {
+    const res = NextResponse.json({ ok: true });
+    const supabase = createSupabaseRouteClient(req, res);
+    const { error } = await supabase.auth.signInWithPassword(parsed.data);
+    if (!error) return res;
+    console.error("[admin/login] Supabase auth:", error.message);
   }
-  await createLocalSession(parsed.data.email);
-  return NextResponse.json({ ok: true });
+
+  return NextResponse.json({ error: "Invalid credentials." }, { status: 401 });
 }

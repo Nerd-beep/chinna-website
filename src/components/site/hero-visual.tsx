@@ -12,7 +12,7 @@ const pills = [
   { label: "GROW", color: "bg-brand-yellow text-ink", x: "70%", y: "82%" },
 ];
 
-export function HeroVisual({ src, alt }: { src: string; alt: string }) {
+export function HeroVisual({ src, alt }: { src?: string; alt: string }) {
   return (
     <div className="relative mx-auto aspect-[4/5] w-full max-w-[460px]">
       <motion.div
@@ -31,7 +31,11 @@ export function HeroVisual({ src, alt }: { src: string; alt: string }) {
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
       />
       <div className="relative h-full overflow-hidden rounded-[2rem] shadow-[0_30px_80px_-40px_rgba(23,32,51,0.45)]">
-        <Image src={src} alt={alt} fill className="object-cover" priority sizes="460px" />
+        {src ? (
+          <Image src={src} alt={alt} fill className="object-cover" priority sizes="460px" />
+        ) : (
+          <div className="h-full bg-brand-blue/10" />
+        )}
       </div>
       {pills.map((p, i) => (
         <motion.span

@@ -23,8 +23,7 @@ export async function getAdminSession(): Promise<AdminSession | null> {
   if (isSupabaseConfigured()) {
     const supabase = await createSupabaseServer();
     const { data } = await supabase.auth.getUser();
-    if (!data.user?.email) return null;
-    return { email: data.user.email };
+    if (data.user?.email) return { email: data.user.email };
   }
 
   const jar = await cookies();

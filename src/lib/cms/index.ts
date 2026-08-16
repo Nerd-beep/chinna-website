@@ -1,4 +1,5 @@
 import { localCms } from "@/lib/cms/local";
+import { seedStore } from "@/lib/cms/seed";
 import { isSupabaseConfigured } from "@/lib/env";
 import { createSupabaseAdmin } from "@/lib/supabase/admin";
 import type {
@@ -24,15 +25,24 @@ async function fromSupabase<T>(table: string, query: (c: ReturnType<typeof admin
   return data;
 }
 
+function normalizeSettings(data: Partial<SiteSettings> | null | undefined): SiteSettings {
+  return {
+    ...seedStore.settings,
+    ...data,
+    socialLinks: Array.isArray(data?.socialLinks) ? data.socialLinks : seedStore.settings.socialLinks,
+    speakingTopics: Array.isArray(data?.speakingTopics) ? data.speakingTopics : seedStore.settings.speakingTopics,
+  };
+}
+
 const supabaseCms = {
   async getSettings() {
     const data = await fromSupabase<SiteSettings>("site_settings", (c) =>
-      c.from("site_settings").select("data").eq("id", 1).single().then((r) => ({
+      c.from("site_settings").select("data").eq("id", 1).maybeSingle().then((r) => ({
         data: (r.data?.data as SiteSettings) ?? null,
         error: r.error,
       }))
     );
-    return data!;
+    return normalizeSettings(data);
   },
   async updateSettings(patch: Partial<SiteSettings>) {
     const current = await this.getSettings();
