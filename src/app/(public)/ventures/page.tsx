@@ -6,7 +6,7 @@ import { StrategyDots } from "@/components/strategy-dots";
 export const metadata = pageMeta({
   title: "Ventures — Chinna Gudapati",
   path: "/ventures",
-  description: "Businesses Chinna Gudapati has helped build across technology and experiences.",
+  description: "Ventures and projects Chinna Gudapati is involved with.",
 });
 
 export default async function VenturesPage() {
@@ -15,7 +15,7 @@ export default async function VenturesPage() {
     <section className="editorial-wrap py-16 lg:py-24">
       <StrategyDots />
       <h1 className="mt-5 max-w-[14ch] text-4xl font-bold tracking-[-0.045em] sm:text-6xl">
-        Businesses I&apos;ve helped build
+        Ventures
       </h1>
       <div className="mt-14 grid gap-10">
         {ventures.map((v) => (
@@ -27,11 +27,11 @@ export default async function VenturesPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-ink">{v.category}</p>
               <h2 className="mt-2 text-3xl font-bold">{v.name}</h2>
               <p className="mt-4 leading-7 text-muted-ink">{v.description}</p>
-              <p className="mt-4 text-sm text-muted-ink">
-                {v.role}
-                {v.startYear ? ` · ${v.startYear}` : ""}
-                {v.status ? ` · ${v.status}` : ""}
-              </p>
+              {(v.role || v.startYear || v.status) && (
+                <p className="mt-4 text-sm text-muted-ink">
+                  {[v.role, v.startYear, v.status].filter(Boolean).join(" · ")}
+                </p>
+              )}
               {v.websiteUrl && (
                 <a href={v.websiteUrl} target="_blank" rel="noreferrer" className="mt-6 inline-block font-semibold text-brand-deep">
                   Visit {v.name} →

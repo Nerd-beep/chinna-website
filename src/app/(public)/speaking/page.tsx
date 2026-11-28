@@ -8,7 +8,7 @@ import { StrategyDots } from "@/components/strategy-dots";
 export const metadata = pageMeta({
   title: "Speaking — Chinna Gudapati",
   path: "/speaking",
-  description: "Conversations about building, scaling and what's next.",
+  description: "Open to the right conversation about building, operations, and practical strategy.",
 });
 
 export default async function SpeakingPage() {

@@ -14,29 +14,29 @@ export const metadata = pageMeta({ path: "/" });
 const principles = [
   {
     n: "01",
-    title: "See the opportunity",
-    body: "Great businesses often begin by seeing something others overlook.",
+    title: "Start with the customer",
+    body: "Useful work usually begins with understanding a real problem, not chasing a category.",
     color: "bg-brand-blue/15",
     accent: "text-brand-deep",
   },
   {
     n: "02",
-    title: "Build the system",
-    body: "An idea is only valuable when it can become a repeatable business.",
+    title: "Make it repeatable",
+    body: "An idea becomes durable when the same good outcome can happen again without heroics.",
     color: "bg-brand-orange/15",
     accent: "text-brand-orange",
   },
   {
     n: "03",
-    title: "Make it scale",
-    body: "Growth is not just about doing more. It's about building systems that make more possible.",
+    title: "Let systems carry growth",
+    body: "Scale is less about doing more yourself and more about building loops that hold up.",
     color: "bg-brand-green/15",
     accent: "text-emerald-600",
   },
   {
     n: "04",
-    title: "Keep moving",
-    body: "Entrepreneurship requires constantly making decisions, learning and adapting.",
+    title: "Stay close to the work",
+    body: "The useful details live in operations, feedback, and the decisions made week to week.",
     color: "bg-brand-purple/15",
     accent: "text-violet-600",
   },
@@ -67,13 +67,13 @@ export default async function HomePage() {
                 href="/ventures"
                 className="inline-flex h-12 items-center justify-center gap-1 rounded-full bg-brand-deep px-6 text-sm font-semibold text-white transition hover:-translate-y-0.5"
               >
-                Explore My Ventures <ArrowRight className="size-4" />
+                Explore ventures <ArrowRight className="size-4" />
               </Link>
               <Link
                 href="/thoughts"
                 className="inline-flex h-12 items-center justify-center gap-1 rounded-full border border-border bg-white px-6 text-sm font-semibold transition hover:-translate-y-0.5"
               >
-                Read My Thoughts <ArrowRight className="size-4" />
+                Read thoughts <ArrowRight className="size-4" />
               </Link>
             </div>
           </div>
@@ -83,7 +83,7 @@ export default async function HomePage() {
 
       <section className="bg-soft py-16">
         <div className="editorial-wrap">
-          <p className="text-sm font-medium uppercase tracking-[0.18em] text-muted-ink">Building across different worlds.</p>
+          <p className="text-sm font-medium uppercase tracking-[0.18em] text-muted-ink">Current ventures.</p>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {ventures.map((v) => (
               <Link
@@ -93,7 +93,9 @@ export default async function HomePage() {
               >
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-semibold tracking-[0.16em] text-muted-ink">{v.name.toUpperCase()}</p>
-                  <span className="rounded-full bg-soft px-2.5 py-1 text-[11px] font-medium">{v.role}</span>
+                  {v.role ? (
+                    <span className="rounded-full bg-soft px-2.5 py-1 text-[11px] font-medium">{v.role}</span>
+                  ) : null}
                 </div>
                 <p className="mt-4 text-xl font-semibold tracking-tight">{v.category}</p>
                 <p className="mt-3 line-clamp-3 text-sm leading-6 text-muted-ink">{v.description}</p>
@@ -120,10 +122,10 @@ export default async function HomePage() {
           <Reveal>
             <StrategyDots />
             <h2 className="mt-4 max-w-[18ch] text-3xl font-bold tracking-[-0.04em] sm:text-5xl">
-              I don&apos;t just look for ideas. I look for opportunities worth building.
+              A few ideas I come back to in the work.
             </h2>
             <p className="mt-5 max-w-2xl text-lg leading-8 text-muted-ink">
-              The work is recognizing an opportunity, building a business around it, solving operational problems, and thinking about how it can scale.
+              Not a framework — just patterns that show up when building and improving businesses.
             </p>
           </Reveal>
           <div className="mt-12 grid gap-5 md:grid-cols-2">
@@ -145,7 +147,7 @@ export default async function HomePage() {
           <div className="flex items-end justify-between gap-6">
             <div>
               <StrategyDots />
-              <h2 className="mt-4 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">Businesses I&apos;ve helped build</h2>
+              <h2 className="mt-4 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">Ventures</h2>
             </div>
             <Link href="/ventures" className="hidden text-sm font-semibold sm:inline">
               All ventures →
@@ -169,7 +171,11 @@ export default async function HomePage() {
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-muted-ink">{v.category}</p>
                   <h3 className="mt-2 text-3xl font-bold tracking-tight">{v.name}</h3>
                   <p className="mt-4 text-[15px] leading-7 text-muted-ink">{v.description}</p>
-                  <p className="mt-3 text-sm text-muted-ink">{v.role}{v.startYear ? ` · ${v.startYear}` : ""}</p>
+                  {(v.role || v.startYear) && (
+                    <p className="mt-3 text-sm text-muted-ink">
+                      {[v.role, v.startYear].filter(Boolean).join(" · ")}
+                    </p>
+                  )}
                   {v.websiteUrl && (
                     <a
                       href={v.websiteUrl}
@@ -190,7 +196,7 @@ export default async function HomePage() {
       <section className="py-20">
         <div className="editorial-wrap">
           <StrategyDots />
-          <h2 className="mt-4 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">The journey so far</h2>
+          <h2 className="mt-4 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">Timeline</h2>
           <div className="mt-10 overflow-x-auto pb-4">
             <div className="flex min-w-max gap-6">
               {timeline.map((event, i) => (
@@ -209,8 +215,8 @@ export default async function HomePage() {
       <section className="bg-soft py-20">
         <div className="editorial-wrap">
           <StrategyDots />
-          <h2 className="mt-4 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">What I think about</h2>
-          <p className="mt-3 max-w-xl text-muted-ink">Choose a theme to filter the latest writing.</p>
+          <h2 className="mt-4 text-3xl font-bold tracking-[-0.04em] sm:text-4xl">Recent writing</h2>
+          <p className="mt-3 max-w-xl text-muted-ink">Choose a theme to browse notes.</p>
           <div className="mt-10">
             <StrategyThemes thoughts={thoughts} categories={categories} />
           </div>

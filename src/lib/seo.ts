@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { siteUrl } from "@/lib/env";
 
-const defaultTitle = "Chinna Gudapati — Entrepreneur, Builder & Business Strategist";
-const defaultDescription =
-  "Chinna Gudapati is an entrepreneur and business strategist building businesses across technology, experiences and emerging opportunities.";
+const defaultTitle = "Chinna Gudapati";
+const defaultDescription = "Notes, ventures, and occasional writing from Chinna Gudapati.";
 
 export function pageMeta(opts?: {
   title?: string;
@@ -48,10 +47,9 @@ export function personJsonLd() {
     "@context": "https://schema.org",
     "@type": "Person",
     name: "Chinna Gudapati",
-    jobTitle: "Entrepreneur and business strategist",
+    jobTitle: "",
     url: siteUrl(),
     image: `${siteUrl()}/images/chinna-portrait-hero.png`,
-    description:
-      "Entrepreneur and business strategist building businesses across technology, experiences and emerging opportunities.",
+    description: "Notes, ventures, and occasional writing from Chinna Gudapati.",
   };
 }

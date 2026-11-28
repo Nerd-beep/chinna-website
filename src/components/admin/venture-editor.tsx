@@ -31,12 +31,16 @@ export function VentureEditor({ venture }: { venture: Venture }) {
 
   return (
     <div className="max-w-2xl space-y-4 rounded-2xl bg-white p-6">
-      {(["name", "slug", "role", "category", "websiteUrl"] as const).map((key) => (
+      {(["name", "slug", "category", "websiteUrl"] as const).map((key) => (
         <label key={key} className="block text-xs font-medium capitalize">
           {key}
           <input className={input} value={form[key] || ""} onChange={(e) => setForm({ ...form, [key]: e.target.value })} />
         </label>
       ))}
+      <label className="block text-xs font-medium">
+        Role (optional — leave blank to avoid title-heavy copy)
+        <input className={input} value={form.role || ""} onChange={(e) => setForm({ ...form, role: e.target.value })} />
+      </label>
       <label className="block text-xs font-medium">
         Description
         <textarea className="mt-1 min-h-28 w-full rounded-xl border p-3 text-sm" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />

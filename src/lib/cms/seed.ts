@@ -5,28 +5,28 @@ const now = "2026-08-15T10:00:00.000Z";
 export const seedStore: CmsStore = {
   settings: {
     siteName: "Chinna Gudapati",
-    tagline: "A builder of businesses. A strategist at heart. Always thinking about what comes next.",
-    heroHeadline: "I build businesses that turn ideas into something bigger.",
+    tagline: "A quiet place for work, notes, and the occasional thought.",
+    heroHeadline: "Work in progress.",
     heroSubhead:
-      "Entrepreneur and business strategist building across technology, experiences and emerging opportunities.",
+      "This site shares what I'm working on and thinking about — without turning it into a résumé.",
     portraitUrl: "/images/chinna-portrait-hero.png",
-    footerLine: "Building businesses. Finding opportunities. Sharing what I learn.",
-    linkedinUrl: "",
+    footerLine: "Updated when there's something worth sharing.",
+    linkedinUrl: "https://www.linkedin.com/in/chinnagudapaticeo/",
     socialLinks: [],
-    aboutHero: "I'm interested in one thing: building something that matters.",
+    aboutHero: "A little context.",
     aboutEntrepreneur:
-      "I work at the intersection of ideas and execution — seeing an opportunity, shaping a business around it, and staying close enough to the work to understand what it actually takes to make it real.",
+      "Most of my time goes into building and improving a few ventures. The details vary; the through-line is trying to solve real problems for real customers.",
     aboutStrategist:
-      "Strategy, for me, is less about a slide and more about a decision. Where is the real opportunity? What needs to be true for this to scale? What should we ignore, even if it looks attractive?",
+      "I think about where effort should go — what to build, what to skip, and what has to be true for something to work.",
     aboutOperator:
-      "Ideas become businesses when they become systems. I care about the unglamorous work: customer experience, operations, people, and the repeating loops that let something grow without breaking.",
+      "Ideas only matter if they hold up in day-to-day operations: delivery, customer experience, and the systems that keep things running.",
     aboutHuman:
-      "I like building. I like learning in public. And I like conversations with people who are trying to make something — not just talk about it.",
+      "Outside of work, I read, spend time with family, and talk with people who are building things of their own.",
     aboutImagePrimary: "/images/chinna-about-space.png",
     aboutImageSecondary: "/images/chinna-about-human.png",
-    speakingHeadline: "Conversations about building, scaling and what's next.",
+    speakingHeadline: "Open to the right conversation.",
     speakingIntro:
-      "I speak with operators, founders and teams about the work of building businesses — from first customers to systems that can scale.",
+      "If you're putting together a panel or workshop on building businesses, customer experience, or practical strategy, feel free to reach out.",
     speakingTopics: [
       "Entrepreneurship",
       "Business strategy",
@@ -37,17 +37,15 @@ export const seedStore: CmsStore = {
       "Leadership",
       "Building systems",
     ],
-    newsletterHeadline: "Ideas worth thinking about.",
+    newsletterHeadline: "Occasional notes.",
     newsletterIntro:
-      "Occasionally, I write about business, strategy, technology, and the lessons that come from building things in the real world.",
-    contactHeadline: "Let's build something interesting.",
-    contactIntro:
-      "Whether you're exploring an idea, looking for strategic perspective, or simply want to connect, I'd love to hear from you.",
+      "A short email now and then — usually about business, technology, or something I'm learning in the work.",
+    contactHeadline: "Say hello.",
+    contactIntro: "Questions, ideas, or a note — all welcome.",
     contactEmail: "",
-    seoTitle: "Chinna Gudapati — Entrepreneur, Builder & Business Strategist",
-    seoDescription:
-      "Chinna Gudapati is an entrepreneur and business strategist building businesses across technology, experiences and emerging opportunities.",
-    personJobTitle: "Entrepreneur and business strategist",
+    seoTitle: "Chinna Gudapati",
+    seoDescription: "Notes, ventures, and occasional writing from Chinna Gudapati.",
+    personJobTitle: "",
   },
   categories: [
     { id: "cat_opportunities", name: "Finding opportunities", slug: "finding-opportunities", color: "orange" },
@@ -147,7 +145,7 @@ That is the standard I try to hold: not novelty, but usefulness at the point whe
       id: "venture_alnex",
       name: "Alnex.ai",
       slug: "alnex-ai",
-      role: "Founder & CEO",
+      role: "",
       description:
         "A technology platform focused on making mortgage underwriting faster, more transparent and scalable.",
       category: "AI × Mortgage × Automation",
@@ -166,7 +164,7 @@ That is the standard I try to hold: not novelty, but usefulness at the point whe
       id: "venture_hyperkidz",
       name: "Hyper Kidz",
       slug: "hyper-kidz",
-      role: "Founder",
+      role: "",
       description:
         "A high-energy indoor play and entertainment concept built around experiences for children and families.",
       category: "Play × Family × Franchising",
@@ -187,8 +185,7 @@ That is the standard I try to hold: not novelty, but usefulness at the point whe
       id: "tl_2018",
       year: "2018",
       title: "Hyper Kidz",
-      description:
-        "Building a new kind of indoor play experience and developing the foundation for a scalable franchise model.",
+      description: "Started Hyper Kidz, an indoor play concept for families.",
       ventureId: "venture_hyperkidz",
       sortOrder: 1,
     },
@@ -196,8 +193,7 @@ That is the standard I try to hold: not novelty, but usefulness at the point whe
       id: "tl_2026",
       year: "2026",
       title: "Alnex.ai",
-      description:
-        "Moving into AI-powered business automation and mortgage technology.",
+      description: "Working on Alnex.ai, focused on mortgage technology.",
       ventureId: "venture_alnex",
       sortOrder: 2,
     },
@@ -205,10 +201,10 @@ That is the standard I try to hold: not novelty, but usefulness at the point whe
   newsletters: [
     {
       id: "nl_welcome",
-      subject: "Ideas worth thinking about",
-      previewText: "A short note on building, strategy, and what I'm paying attention to.",
+      subject: "Occasional notes",
+      previewText: "A short note on work, strategy, and what I'm paying attention to.",
       content:
-        "Thanks for being here.\n\nI'll write occasionally about business, strategy, technology, and the lessons that come from building things in the real world.\n\n— Chinna",
+        "Thanks for being here.\n\nI'll write occasionally about business, technology, and things I'm learning in the work.\n\n— Chinna",
       status: "draft",
       scheduledAt: null,
       sentAt: null,

@@ -10,7 +10,7 @@ import { StrategyDots } from "@/components/strategy-dots";
 export const metadata = pageMeta({
   title: "Thoughts — Chinna Gudapati",
   path: "/thoughts",
-  description: "Notes on building, strategy, technology, and what comes next.",
+  description: "Notes on business, work, and what comes next.",
 });
 
 export default async function ThoughtsPage() {

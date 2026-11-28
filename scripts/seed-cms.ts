@@ -22,6 +22,13 @@ async function main() {
     settingsJson
   );
 
+  await prisma.$executeRawUnsafe(
+    `update public.site_settings
+     set data = jsonb_set(data, '{linkedinUrl}', to_jsonb($1::text))
+     where id = 1 and coalesce(data->>'linkedinUrl', '') = ''`,
+    seedStore.settings.linkedinUrl
+  );
+
   for (const category of seedStore.categories) {
     await prisma.$executeRawUnsafe(
       `insert into public.categories (id, name, slug, color)

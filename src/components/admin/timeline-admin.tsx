@@ -35,6 +35,7 @@ export function TimelineAdmin({ events, ventures }: { events: TimelineEvent[]; v
   return (
     <div>
       <h1 className="text-3xl font-semibold tracking-tight">Timeline</h1>
+      <p className="mt-2 text-sm text-muted-ink">Factual milestones only — no need to turn this into a résumé.</p>
       <div className="mt-6 grid gap-3 rounded-2xl bg-white p-5 md:grid-cols-2">
         <input placeholder="Year" className="h-11 rounded-xl border px-3" value={year} onChange={(e) => setYear(e.target.value)} />
         <input placeholder="Moment / venture" className="h-11 rounded-xl border px-3" value={title} onChange={(e) => setTitle(e.target.value)} />
